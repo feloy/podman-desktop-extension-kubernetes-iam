@@ -255,8 +255,8 @@ importers:
         specifier: workspace:*
         version: link:../rpc
       '@podman-desktop/ui-svelte':
-        specifier: 1.30.5
-        version: 1.30.5(svelte-fa@4.0.4(svelte@5.57.3(@typescript-eslint/types@8.75.0)))(svelte@5.57.3(@typescript-eslint/types@8.75.0))
+        specifier: 1.31.0
+        version: 1.31.0(svelte-fa@4.0.4(svelte@5.57.3(@typescript-eslint/types@8.75.0)))(svelte@5.57.3(@typescript-eslint/types@8.75.0))
       '@podman-desktop/webview-api':
         specifier: 1.30.7
         version: 1.30.7
@@ -617,8 +617,8 @@ packages:
   '@podman-desktop/tests-playwright@1.31.0':
     resolution: {integrity: sha512-HdIN0PBtWXZ1lrLWf6fhNrxbfEUk2FHfLTmFo+bKpkJQJzhKp/PDRCs1ANb5d4Ipho2hERaXwRVYsjF1Ozrj7w==}
 
-  '@podman-desktop/ui-svelte@1.30.5':
-    resolution: {integrity: sha512-gJiXt7bQhEoNAwy6fi8dXZ9zr6WQVr6XGxlZrKl6LluL/nBcUCApjbbEZC+ws4icSoabSkrpCtN4p6VtvtTX9g==}
+  '@podman-desktop/ui-svelte@1.31.0':
+    resolution: {integrity: sha512-+au2SWNBIvzfubSLsC+gFyt0QdR492Vqv16chspVuNFcsqHVe2BG/EJywatXJYDlQ4g3mF8xsWxHvyEd2cW6mA==}
     peerDependencies:
       svelte: ^4.0.0 || ^5.0.0
       svelte-fa: ^4.0.0
@@ -2134,8 +2134,8 @@ packages:
     resolution: {integrity: sha512-UikN5yr7xsCDAq87Or5or0PAlD3HJJOKVzM05az588WnpDJ4Ux7a2A53Qi6gofGg2/EtvF/H4hCi/TXfCW4Y6w==}
     engines: {node: ^22.13.0 || >=24.0.0}
 
-  humanize-duration@3.35.0:
-    resolution: {integrity: sha512-+KYh+R85n1yadHHwy/QXF0JgPq5NPPBNrvigA5aAKrlKFd0bJpMx7wE3Xd6rM0kEaBQMCFrdMihkaDSgWERNvQ==}
+  humanize-duration@3.36.1:
+    resolution: {integrity: sha512-bbbopuTnTvONUt3jFcYkxOnMmQL3XlYpi1zCE9h3GgjrwvoYZ3FGE5T0BTmp+QPNvfVOg/rmRfU+oTNr2eQfhQ==}
 
   identifier-regex@1.1.0:
     resolution: {integrity: sha512-SLX4H/vtcYlYnL7XqnuJKHU7Z8517TgsW9nmQiGOgMCjQ8V/deLYu6bEmbGoXe7WMMhc9+EUGyFFneHja8KabA==}
@@ -3883,14 +3883,14 @@ snapshots:
 
   '@podman-desktop/tests-playwright@1.31.0': {}
 
-  '@podman-desktop/ui-svelte@1.30.5(svelte-fa@4.0.4(svelte@5.57.3(@typescript-eslint/types@8.75.0)))(svelte@5.57.3(@typescript-eslint/types@8.75.0))':
+  '@podman-desktop/ui-svelte@1.31.0(svelte-fa@4.0.4(svelte@5.57.3(@typescript-eslint/types@8.75.0)))(svelte@5.57.3(@typescript-eslint/types@8.75.0))':
     dependencies:
       '@floating-ui/dom': 1.8.0
       '@fortawesome/fontawesome-free': 7.3.1
       '@fortawesome/free-brands-svg-icons': 7.3.1
       '@fortawesome/free-regular-svg-icons': 7.3.1
       '@fortawesome/free-solid-svg-icons': 7.3.1
-      humanize-duration: 3.35.0
+      humanize-duration: 3.36.1
       moment: 2.31.0
       svelte: 5.57.3(@typescript-eslint/types@8.75.0)
       svelte-fa: 4.0.4(svelte@5.57.3(@typescript-eslint/types@8.75.0))
@@ -5471,7 +5471,7 @@ snapshots:
     transitivePeerDependencies:
       - '@noble/hashes'
 
-  humanize-duration@3.35.0: {}
+  humanize-duration@3.36.1: {}
 
   identifier-regex@1.1.0:
     dependencies:
