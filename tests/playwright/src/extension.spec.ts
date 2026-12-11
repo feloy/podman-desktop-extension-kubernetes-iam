@@ -21,13 +21,12 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import type { ExtensionsPage } from '@podman-desktop/tests-playwright';
 import {
   expect as baseExpect,
   PreferencesPage,
   RunnerOptions,
-  StatusBar,
   test as baseTest,
 } from '@podman-desktop/tests-playwright';
 import { configureVideoCaptions, createVideoCaptionTest, frameForCaption } from 'video-captions';
@@ -72,6 +71,13 @@ const ENVTEST_KUBECONFIG = path.resolve(__dirname, '..', '..', 'resources', 'env
 const PODMAN_DESKTOP_KUBECONFIG = path.resolve(__dirname, '..', 'tests', 'playwright', 'resources', 'kube-config');
 const USER1_CLUSTER_ROLE_BINDING = path.resolve(__dirname, '..', '..', 'resources', 'user1-clusterrolebinding.yaml');
 const E2E_TEST_CERTIFICATE = path.resolve(__dirname, '..', '..', 'resources', 'e2e-test-certificate.pem');
+
+function kubernetesContextButton(page: Page): Locator {
+  return page
+    .getByRole('contentinfo', { name: 'Status Bar' })
+    .getByRole('button')
+    .filter({ has: page.locator('[data-task-button="Current Kubernetes context"]') });
+}
 
 function kubectlBinary(): string {
   const assets = process.env.KUBEBUILDER_ASSETS;
@@ -334,7 +340,7 @@ test.describe(`Configure kubeconfig file`, { tag: '@integration' }, () => {
         const preferencesPage = await settingsBar.openTabPage(PreferencesPage);
         await playExpect(preferencesPage.heading).toBeVisible();
         await preferencesPage.selectKubeFile(PODMAN_DESKTOP_KUBECONFIG);
-        await new StatusBar(page).validateKubernetesContext('envtest');
+        await playExpect(kubernetesContextButton(page)).toHaveText('envtest');
       },
       { params: { videoCaption: true } },
     );
@@ -366,19 +372,13 @@ test.describe.serial(`Extension usage`, { tag: '@integration' }, () => {
 
     test('Refreshes users after switching Kubernetes contexts', async () => {
       const usersPage = new UsersPage(webview);
-      const statusBar = new StatusBar(mainPage);
-
-      async function selectContextFromStatusBar(contextName: string): Promise<void> {
-        await statusBar.kubernetesContext.click();
-        await mainPage.getByText(contextName, { exact: true }).click();
-        await statusBar.validateKubernetesContext(contextName);
-      }
+      const contextButton = kubernetesContextButton(mainPage);
 
       await test.step(
         'Switch to the secondary Kubernetes context',
         async () => {
           useContext(PODMAN_DESKTOP_KUBECONFIG, SECOND_CONTEXT_NAME);
-          await statusBar.validateKubernetesContext(SECOND_CONTEXT_NAME);
+          await playExpect(contextButton).toHaveText(SECOND_CONTEXT_NAME);
         },
         { params: { videoCaption: true } },
       );
@@ -403,7 +403,9 @@ test.describe.serial(`Extension usage`, { tag: '@integration' }, () => {
       await test.step(
         'Restore the primary Kubernetes context from the Status Bar',
         async () => {
-          await selectContextFromStatusBar('envtest');
+          await contextButton.click();
+          await mainPage.getByText('envtest', { exact: true }).click();
+          await playExpect(contextButton).toHaveText('envtest');
           await playExpect(usersPage.getUserButton('user1')).toBeVisible({ timeout: 60_000 });
           await frameForCaption(usersPage.getUserButton('user1'));
           await playExpect(
