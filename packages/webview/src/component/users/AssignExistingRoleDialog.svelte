@@ -138,10 +138,12 @@ async function assign(): Promise<void> {
       <fieldset class="flex flex-col gap-2 text-sm text-(--pd-modal-text)">
         <legend>Grant scope</legend>
         <div class="flex flex-row gap-4">
-          <label class="flex items-center gap-1"
-            ><input type="radio" bind:group={scope} value="cluster" /> Cluster-wide</label>
-          <label class="flex items-center gap-1"
-            ><input type="radio" bind:group={scope} value="namespace" /> One namespace</label>
+          <label class="flex items-center gap-1">
+            <input type="radio" bind:group={scope} value="cluster" /> Cluster-wide
+          </label>
+          <label class="flex items-center gap-1">
+            <input type="radio" bind:group={scope} value="namespace" /> One namespace
+          </label>
         </div>
       </fieldset>
       {#if scope === 'namespace'}
