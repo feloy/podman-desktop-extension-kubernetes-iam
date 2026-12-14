@@ -40,7 +40,7 @@
     "@kubernetes-iam/rpc": "workspace:*",
     "@kubernetes-iam/channels": "workspace:*",
     "@podman-desktop/api": "1.31.0",
-    "@podman-desktop/kubernetes-dashboard-extension-api": "0.7.0-next.202612041035-dcf1f40",
+    "@podman-desktop/kubernetes-dashboard-extension-api": "0.7.0-next.202612111029-94a68f0",
     "@types/node": "^24",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",
