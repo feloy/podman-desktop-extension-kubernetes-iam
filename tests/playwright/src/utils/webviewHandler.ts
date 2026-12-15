@@ -30,39 +30,33 @@ export async function handleWebview(runner: Runner, page: Page, navigationBar: N
   });
   await playExpect(navButton).toBeEnabled();
   await navButton.click();
-  await page.waitForTimeout(2_000);
 
-  const webView = page.getByRole('document', { name: PAGE_BODY_LABEL });
+  const webView = page.getByRole('document', { name: PAGE_BODY_LABEL, exact: true });
   await playExpect(webView).toBeVisible();
-  await new Promise(resolve => setTimeout(resolve, 1_000));
+  await webView.focus();
 
-  const windows = runner.getWindows();
-  const mainPage = windows[0];
-  if (!mainPage) {
-    throw new Error('Podman Desktop main window was not found');
-  }
-
-  await mainPage.evaluate(label => {
-    const container = document.querySelector(`[aria-label="${label}"]`);
-    const element = container?.querySelector('webview') ?? document.querySelector('webview');
-    if (element) {
-      (element as HTMLElement).focus();
-    } else {
-      console.log(`element is null`);
-    }
-  }, PAGE_BODY_LABEL);
-
-  // Dashboard also creates a webview, so pick the window that hosts the IAM Users page.
-  let webViewPage = windows.at(-1);
-  for (const candidate of windows.slice(1)) {
-    if ((await candidate.getByRole('heading', { name: 'Users' }).count()) > 0) {
-      webViewPage = candidate;
-      break;
-    }
-  }
+  // Dashboard also creates a webview, so wait for the window that shows the IAM Users page.
+  let webViewPage: Page | undefined;
+  await playExpect
+    .poll(
+      async () => {
+        for (const candidate of runner.getWindows()) {
+          if (candidate === page || candidate.isClosed()) {
+            continue;
+          }
+          if (await candidate.getByRole('heading', { name: 'Users', exact: true }).isVisible()) {
+            webViewPage = candidate;
+            return true;
+          }
+        }
+        return false;
+      },
+      { message: 'Wait for the Kubernetes IAM Users webview', timeout: 30_000 },
+    )
+    .toBe(true);
   if (!webViewPage) {
     throw new Error('Kubernetes IAM webview window was not found');
   }
 
-  return [mainPage, webViewPage];
+  return [page, webViewPage];
 }
