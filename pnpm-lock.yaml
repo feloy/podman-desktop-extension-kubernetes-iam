@@ -170,8 +170,8 @@ importers:
         specifier: 1.31.0
         version: 1.31.0
       '@podman-desktop/kubernetes-dashboard-extension-api':
-        specifier: 0.7.0-next.202612111029-94a68f0
-        version: 0.7.0-next.202612111029-94a68f0
+        specifier: 0.7.0-next.202612111726-bf39b0f
+        version: 0.7.0-next.202612111726-bf39b0f
       '@types/node':
         specifier: ^24
         version: 24.19.5
@@ -595,8 +595,8 @@ packages:
   '@podman-desktop/api@1.31.0':
     resolution: {integrity: sha512-4aUPr1PLqoGIwC3L545mtntzFPWLz+19Ls12/jYzY/es9XAccuwPPvXBTUosW0JPhBwHxboSyLOpQ1vJxYrZ5w==}
 
-  '@podman-desktop/kubernetes-dashboard-extension-api@0.7.0-next.202612111029-94a68f0':
-    resolution: {integrity: sha512-PYct96PBF99bSbHjVGiRMJejtf9LQ36K4+bE0gTszLCdFuHW3qdA7MnQL0XGhD4mKNtQIj1E5EXWfeuw9bdVMQ==}
+  '@podman-desktop/kubernetes-dashboard-extension-api@0.7.0-next.202612111726-bf39b0f':
+    resolution: {integrity: sha512-admtd1/7oJCw5CKXuuD/M4eAYBNs6DwxTGyZzYEAS/ID+RZ3706FV4ac93uKHyNn1+CTeHIb05tKBAD5193rVg==}
 
   '@podman-desktop/tests-playwright@1.31.0':
     resolution: {integrity: sha512-HdIN0PBtWXZ1lrLWf6fhNrxbfEUk2FHfLTmFo+bKpkJQJzhKp/PDRCs1ANb5d4Ipho2hERaXwRVYsjF1Ozrj7w==}
@@ -3682,7 +3682,7 @@ snapshots:
 
   '@podman-desktop/api@1.31.0': {}
 
-  '@podman-desktop/kubernetes-dashboard-extension-api@0.7.0-next.202612111029-94a68f0': {}
+  '@podman-desktop/kubernetes-dashboard-extension-api@0.7.0-next.202612111726-bf39b0f': {}
 
   '@podman-desktop/tests-playwright@1.31.0': {}
 
