@@ -48,6 +48,7 @@ const dashboardStatesManagerMock: DashboardStatesManager = {
 } as unknown as DashboardStatesManager;
 
 const mockApi: KubernetesDashboardExtensionApi = {
+  createResources: vi.fn(),
   patchResources: vi.fn(),
   patchSubresource: vi.fn(),
   deleteResource: vi.fn(),
