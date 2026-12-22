@@ -38,6 +38,7 @@ let container: Container;
 let generator: KubeconfigGenerator;
 
 const mockApi: KubernetesDashboardExtensionApi = {
+  createResources: vi.fn(),
   patchResources: vi.fn(),
   patchSubresource: vi.fn(),
   deleteResource: vi.fn(),

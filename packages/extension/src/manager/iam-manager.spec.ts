@@ -39,6 +39,7 @@ const telemetryLoggerMock: TelemetryLogger = {
 } as unknown as TelemetryLogger;
 
 const mockApi: KubernetesDashboardExtensionApi = {
+  createResources: vi.fn(),
   patchResources: vi.fn(),
   patchSubresource: vi.fn(),
   deleteResource: vi.fn(),
